@@ -8,6 +8,7 @@ import com.example.demo.repository.ProductRepository;
 import com.example.demo.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -49,6 +50,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    @Transactional
     public void update(ProductRequestDto productRequestDto, Long productId) {
         ProductEntity product = productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
@@ -60,5 +62,7 @@ public class ProductServiceImpl implements ProductService {
         product.setPrice(productRequestDto.getPrice());
         product.setStock(productRequestDto.getStock());
         product.setUpdateDate(LocalDateTime.now());
+
+        productRepository.save(product);
     }
 }
